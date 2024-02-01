@@ -17,8 +17,9 @@ At the beginning there is necessary to create two callback functions. First of t
 
 There are examples for Arduino and Linux in the [examples](https://github.com/kazwilk/ultimateGNSSParser/tree/main/examples) directory.
 
-Example for Arduino:
+### Example for Arduino:
 
+```
 int8_t data_available_callback(void) {
   return (Serial2.available());
 }
@@ -26,24 +27,195 @@ int8_t data_available_callback(void) {
 int8_t data_read_callback(void) {
   return (Serial2.read());
 }
-
+```
 then you need to create a parser object:
 
+```
 class GNSSCollector myGPS(&data_available_callback, &data_read_callback);
+```
 
 finaly, any time the fresh data is necessary to be collected, user calls only one method:
 
+```
 myGPS.collectData(true, true);
+```
 
-The method receives two boolean arguments, the first of them specifies whether the current data received from the receiver is to be displayed on the screen in debug mode, and the second one specifies how to display this data, causing carriage returns and line breaks to be visible on the screen in the form of "\r" and "\n" .
+The method receives two boolean arguments, the first of them specifies whether the current data received from the receiver is to be displayed on the screen in debug mode, and the second one specifies how to display this data, causing carriage returns and line breaks to be visible on the screen in the form of __"\r"__ and __"\n"__ .
+
+Example with both __true__ arguments.
+
+```
+Waiting for new sequence ...
+The NMEA msg ->    GNSS - (27): $GNRMC,,V,,,,,,,,,,N,V*37\r\n
+The NMEA msg ->    GNSS - (21): $GNVTG,,,,,,,,,N*2E\r\n
+The NMEA msg ->    GNSS - (33): $GNGGA,,,,,,0,00,99.99,,,,,,*56\r\n
+The NMEA msg ->    GNSS - (47): $GNGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99,1*33\r\n
+The NMEA msg ->    GNSS - (47): $GNGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99,2*30\r\n
+The NMEA msg ->    GNSS - (47): $GNGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99,3*31\r\n
+The NMEA msg ->    GNSS - (47): $GNGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99,4*36\r\n
+The NMEA msg ->     GPS - (28): $GPGSV,1,1,01,24,,,09,1*6A\r\n
+The NMEA msg -> GLONASS - (20): $GLGSV,1,1,00,0*79\r\n
+The NMEA msg -> Galileo - (20): $GAGSV,1,1,00,0*74\r\n
+The NMEA msg ->  BeiDou - (20): $GBGSV,1,1,00,0*77\r\n
+The NMEA msg ->    GNSS - (20): $GNGLL,,,,,,V,N*7A\r\n
+The NMEA msg ->    GNSS - (66): $GNGST,,0.0000,9329132,9329132,0.0000,3752667,3752667,3752667*7D\r\n
+The NMEA msg ->    GNSS - (21): $GNGBS,,,,,,,,,,*5F\r\n
+```
 
 Then it is possible to access the collected data from single timestamp:
 
+```
 const struct GNSS_data *all_GNSS_data;
 all_GNSS_data = myGPS.getGNSSData();
+```
 
 In debug mode when we want to check what data is collected, it is possible to use the DEBUG MODE method:
 
+```
 myGPS.printGNSSData();
+```
 
-This method prints all collected data excluding the data collected from GSV messages.
+This method prints all collected data excluding the data collected from GSV messages:
+```
+Time:   2000-0-0        0:0:0.000
+Position: 0.0000000000U,0.0000000000U
+Antenna altitude: 0.000 [U]
+
+Position status: V - Warning: Invalid position
+Mode Indicator:  N - Data not valid
+Quality:         0 - Fix not valid
+mode 123:        1 - Fix not available
+mode MA:         A - Automatic 2D/3D
+RMS value of the pseudorange residuals: 0.000 [m]
+Expected latitude  error / Latitude  standard deviation: ----- / 3752667.000 [m]
+Expected longitude error / Longitude standard deviation: ----- / 3752667.000 [m]
+Expected altitude  error / Altitude  standard deviation: ----- / 3752667.000 [m]
+(PDOP): 99.990  (HDOP): 99.990  (VDOP): 99.990
+Nautical speed:      0.000 [] [knot] ( => 0.000 [km/h])
+Speed over ground:   0.000 [] [km/h]
+True track:          0.000 []
+Magnetic track:      0.000 []
+Magnetic variation:  0.000 [U]
+Undulation:          0.000 []
+Satellites in view: 0
+Satellites used in solution:
+The numbers of received messages by type: 
+        GSV: 4          GSA: 4          RMC: 1          GGA: 1          VTG: 1          GLL: 1          GBS: 1          GST: 1
+```
+... but the whole collected data is available by the struct GNSS_data.
+
+There is one very sophisticated and irrelevant for most projects NMEA message (sentence). It is GSV message.
+This message is useful in projects where information about the location of individual satellites in space is needed, and in those where we want to have information from which constellations (GPS, GLONASS, Galileo, BeiDou, etc.) the data processed by the receiver comes from.
+But, processing the data from this message is very expensive due to the high demand for RAM. For a large set of Arduino devices it is downright impossible (e.g. Arduino UNO is equipped with only 2KB of RAM).
+
+Default the GSV messages are ignored by the ultimateGNSSParser library, but there is the switch to turn on the GSV parser and data collector - according to boolean argument:
+
+```
+myGPS.GSVSwitch(bool turnOn);
+```
+
+This method can be used at any time to switch on or off the GSV parser.
+
+When GSV parser is turned on using the above method, the GSV data is collected in these structures:
+
+```
+struct GSV_Sat_data {
+  uint16_t  prn;
+  uint8_t   elev;
+  uint16_t  azimuth;
+  uint8_t   SNR;
+};
+
+struct GSV_message {          // single GSV message content
+  uint8_t msgs;               // the number of messages for current system
+  uint8_t msgNo;              // the message number for current system
+  uint8_t sats;               // the number of satellites for current system
+  struct GSV_Sat_data sat[4]; // satellites data from current message
+  uint8_t signalID;           // available only for NMEA 4.11+
+};
+
+struct GSV_data_by_systemID {
+  char    talker[3];          // talker ("GP", "GL", "GA", "BD", etc. - terminated with \0 byte)
+  uint8_t msgs;               // messages received already for single talker
+  struct  GSV_message GSV[9]; // the GSV message content
+};
+
+struct GSV_manager {
+  struct GSV_data_by_systemID system[MAXGSVSYSTEMSTORAGE];
+  uint8_t recSystems;   // system index of the last message received
+};// GSVData;
+```
+
+The method: ```myGPS.printGSVData();``` prints all GSV data collected by last called the ```myGPS.collectData();```.
+
+Example with GSV data collector switched on:
+
+```
+class GNSSCollector myGPS(&data_available_callback, &data_read_callback);
+myGPS.GSVSwitch(true);
+myGPS.collectData(true, true);
+```
+The example console view:
+```
+Waiting for new sequence ...
+The NMEA msg ->    GNSS - (27): $GNRMC,,V,,,,,,,,,,N,V*37\r\n
+The NMEA msg ->    GNSS - (21): $GNVTG,,,,,,,,,N*2E\r\n
+The NMEA msg ->    GNSS - (33): $GNGGA,,,,,,0,00,99.99,,,,,,*56\r\n
+The NMEA msg ->    GNSS - (47): $GNGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99,1*33\r\n
+The NMEA msg ->    GNSS - (47): $GNGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99,2*30\r\n
+The NMEA msg ->    GNSS - (47): $GNGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99,3*31\r\n
+The NMEA msg ->    GNSS - (47): $GNGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99,4*36\r\n
+The NMEA msg ->     GPS - (20): $GPGSV,1,1,00,0*65\r\n
+The NMEA msg -> GLONASS - (20): $GLGSV,1,1,00,0*79\r\n
+The NMEA msg -> Galileo - (20): $GAGSV,1,1,00,0*74\r\n
+The NMEA msg ->  BeiDou - (52): $GBGSV,2,1,05,26,,,31,27,,,30,28,,,29,29,,,30,3*7B\r\n
+The NMEA msg ->  BeiDou - (28): $GBGSV,2,2,05,30,,,30,3*71\r\n
+The NMEA msg ->    GNSS - (20): $GNGLL,,,,,,V,N*7A\r\n
+The NMEA msg ->    GNSS - (66): $GNGST,,0.0000,9332322,9332322,0.0000,3753951,3753951,3753951*76\r\n
+The NMEA msg ->    GNSS - (21): $GNGBS,,,,,,,,,,*5F\r\n
+```
+
+and then the method ```myGPS.printGSVData();``` causes these effect:
+
+```
+The GSV data: GNSS Satellites in View - the number of GNSS systems is 4
+************************************************************
+System No 1     talker is "GP" (GPS)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 0
+                        PRN   elev   azimuth   SNR
+SignalID 0
+--------------------------------------------------
+************************************************************
+System No 2     talker is "GL" (GLONASS)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 0
+                        PRN   elev   azimuth   SNR
+SignalID 0
+--------------------------------------------------
+************************************************************
+System No 3     talker is "GA" (Galileo)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 0
+                        PRN   elev   azimuth   SNR
+SignalID 0
+--------------------------------------------------
+************************************************************
+System No 4     talker is "GB" (BeiDou)   received messages: 2
+--------------------------------------------------
+Msg: 1/2        sats in view: 5
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       26     0       0      31
+        Sat No.: 1       27     0       0      30
+        Sat No.: 2       28     0       0      29
+        Sat No.: 3       29     0       0      30
+SignalID 3
+--------------------------------------------------
+Msg: 2/2        sats in view: 5
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       30     0       0      30
+SignalID 3
+--------------------------------------------------
+************************************************************
+```
+
