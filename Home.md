@@ -19,7 +19,7 @@ There are examples for Arduino and Linux in the [examples](https://github.com/ka
 
 ## Example for Arduino:
 
-```
+```c
 int8_t data_available_callback(void) {
   return (Serial2.available());
 }
@@ -30,13 +30,13 @@ int8_t data_read_callback(void) {
 ```
 then you need to create a parser object:
 
-```
+```c
 class GNSSCollector myGPS(&data_available_callback, &data_read_callback);
 ```
 
 finaly, any time the fresh data is necessary to be collected, user calls only one method:
 
-```
+```c
 myGPS.collectData(true, true);
 ```
 
@@ -64,14 +64,14 @@ The NMEA msg ->    GNSS - (21): $GNGBS,,,,,,,,,,*5F\r\n
 
 Then it is possible to access the collected data from single timestamp:
 
-```
+```c
 const struct GNSS_data *all_GNSS_data;
 all_GNSS_data = myGPS.getGNSSData();
 ```
 
 In debug mode when we want to check what data is collected, it is possible to use the DEBUG MODE method:
 
-```
+```c
 myGPS.printGNSSData();
 ```
 
@@ -112,7 +112,7 @@ But, processing the data from this message is very expensive due to the high dem
 
 Default the GSV messages are ignored by the ultimateGNSSParser library, but there is the switch to turn on the GSV parser and data collector - according to boolean argument:
 
-```
+```c
 myGPS.GSVSwitch(bool turnOn);
 ```
 
@@ -120,7 +120,7 @@ This method can be used at any time to switch on or off the GSV parser.
 
 When GSV parser is turned on using the above method, the GSV data is collected in these structures:
 
-```
+```c
 struct GSV_Sat_data {
   uint16_t  prn;
   uint8_t   elev;
@@ -152,7 +152,7 @@ The method: ```myGPS.printGSVData();``` prints all GSV data collected by last ca
 
 ### Example with GSV data collector switched on:
 
-```
+```c
 class GNSSCollector myGPS(&data_available_callback, &data_read_callback);
 myGPS.GSVSwitch(true);
 myGPS.collectData(true, true);
