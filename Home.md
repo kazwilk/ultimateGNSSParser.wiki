@@ -17,7 +17,7 @@ At the beginning there is necessary to create two callback functions. First of t
 
 There are examples for Arduino and Linux in the [examples](https://github.com/kazwilk/ultimateGNSSParser/tree/main/examples) directory.
 
-### Example for Arduino:
+## Example for Arduino:
 
 ```
 int8_t data_available_callback(void) {
@@ -104,6 +104,8 @@ The numbers of received messages by type:
 ```
 ... but the whole collected data is available by the struct GNSS_data.
 
+## The GSV data
+
 There is one very sophisticated and irrelevant for most projects NMEA message (sentence). It is GSV message.
 This message is useful in projects where information about the location of individual satellites in space is needed, and in those where we want to have information from which constellations (GPS, GLONASS, Galileo, BeiDou, etc.) the data processed by the receiver comes from.
 But, processing the data from this message is very expensive due to the high demand for RAM. For a large set of Arduino devices it is downright impossible (e.g. Arduino UNO is equipped with only 2KB of RAM).
@@ -148,7 +150,7 @@ struct GSV_manager {
 
 The method: ```myGPS.printGSVData();``` prints all GSV data collected by last called the ```myGPS.collectData();```.
 
-Example with GSV data collector switched on:
+### Example with GSV data collector switched on:
 
 ```
 class GNSSCollector myGPS(&data_available_callback, &data_read_callback);
@@ -219,3 +221,168 @@ SignalID 3
 ************************************************************
 ```
 
+## The example with great multiband antenna and the receiver based on u-blox F9 chipset:
+
+The ```collectData(true,true);``` method output:
+
+```
+Waiting for new sequence ...
+The NMEA msg ->    GNSS - (74): $GNRMC,120341.00,A,5224.4277556,N,01657.1721869,E,0.279,,020224,,,F,V*1A\r\n
+The NMEA msg ->    GNSS - (35): $GNVTG,,T,,M,0.279,N,0.516,K,D*36\r\n
+The NMEA msg ->    GNSS - (89): $GNGGA,120341.00,5224.4277556,N,01657.1721869,E,5,12,1.10,74.885,M,38.336,M,1.0,0067*53\r\n
+The NMEA msg ->    GNSS - (58): $GNGSA,A,3,12,11,32,06,19,24,25,,,,,,1.92,1.10,1.57,1*05\r\n
+The NMEA msg ->    GNSS - (54): $GNGSA,A,3,78,79,87,88,69,,,,,,,,1.92,1.10,1.57,2*0A\r\n
+The NMEA msg ->    GNSS - (44): $GNGSA,A,3,,,,,,,,,,,,,1.92,1.10,1.57,3*0A\r\n
+The NMEA msg ->    GNSS - (46): $GNGSA,A,3,26,,,,,,,,,,,,1.92,1.10,1.57,4*09\r\n
+The NMEA msg ->     GPS - (72): $GPGSV,2,1,07,06,31,077,12,11,25,115,16,12,87,342,33,19,21,047,26,1*67\r\n
+The NMEA msg ->     GPS - (59): $GPGSV,2,2,07,24,40,153,25,25,52,271,31,32,34,285,31,1*5C\r\n
+The NMEA msg ->     GPS - (59): $GPGSV,1,1,03,06,31,077,19,12,87,342,22,25,52,271,20,6*53\r\n
+The NMEA msg ->     GPS - (53): $GPGSV,1,1,03,03,04,004,,28,12,310,,29,12,209,,0*5D\r\n
+The NMEA msg -> GLONASS - (72): $GLGSV,2,1,06,69,24,258,20,78,58,084,30,79,59,311,27,81,25,163,17,1*7C\r\n
+The NMEA msg -> GLONASS - (46): $GLGSV,2,2,06,87,26,030,21,88,54,097,26,1*7E\r\n
+The NMEA msg -> GLONASS - (72): $GLGSV,2,1,05,69,24,258,22,78,58,084,32,79,59,311,28,87,26,030,10,3*77\r\n
+The NMEA msg -> GLONASS - (33): $GLGSV,2,2,05,88,54,097,24,3*46\r\n
+The NMEA msg -> GLONASS - (64): $GLGSV,1,1,04,70,23,327,,71,00,008,,77,03,104,,80,08,291,,0*7F\r\n
+The NMEA msg -> Galileo - (20): $GAGSV,1,1,00,0*74\r\n
+The NMEA msg ->  BeiDou - (33): $GBGSV,1,1,01,26,84,136,33,1*4B\r\n
+The NMEA msg ->    GNSS - (56): $GNGLL,5224.4277556,N,01657.1721869,E,120341.00,A,D*71\r\n
+The NMEA msg ->    GNSS - (48): $GNGST,120341.00,39,2.8,1.2,26,1.0,0.64,2.0*7A\r\n
+The NMEA msg ->    GNSS - (39): $GNGBS,120341.00,1.0,0.6,2.0,,,,,,*5F\r\n
+```
+
+The ```printGSVData();``` output:
+
+```
+The GSV data: GNSS Satellites in View - the number of GNSS systems is 8
+************************************************************
+System No 1     talker is "GP" (GPS)   received messages: 2
+--------------------------------------------------
+Msg: 1/2        sats in view: 7
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0        6    31      77      12
+        Sat No.: 1       11    25     115      16
+        Sat No.: 2       12    87     342      33
+        Sat No.: 3       19    21      47      26
+SignalID 1
+--------------------------------------------------
+Msg: 2/2        sats in view: 7
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       24    40     153      25
+        Sat No.: 1       25    52     271      31
+        Sat No.: 2       32    34     285      31
+SignalID 1
+--------------------------------------------------
+************************************************************
+System No 2     talker is "GP" (GPS)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 3
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0        6    31      77      19
+        Sat No.: 1       12    87     342      22
+        Sat No.: 2       25    52     271      20
+SignalID 6
+--------------------------------------------------
+************************************************************
+System No 3     talker is "GP" (GPS)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 3
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0        3     4       4       0
+        Sat No.: 1       28    12     310       0
+        Sat No.: 2       29    12     209       0
+SignalID 0
+--------------------------------------------------
+************************************************************
+System No 4     talker is "GL" (GLONASS)   received messages: 2
+--------------------------------------------------
+Msg: 1/2        sats in view: 6
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       69    24     258      20
+        Sat No.: 1       78    58      84      30
+        Sat No.: 2       79    59     311      27
+        Sat No.: 3       81    25     163      17
+SignalID 1
+--------------------------------------------------
+Msg: 2/2        sats in view: 6
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       87    26      30      21
+        Sat No.: 1       88    54      97      26
+SignalID 1
+--------------------------------------------------
+************************************************************
+System No 5     talker is "GL" (GLONASS)   received messages: 2
+--------------------------------------------------
+Msg: 1/2        sats in view: 5
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       69    24     258      22
+        Sat No.: 1       78    58      84      32
+        Sat No.: 2       79    59     311      28
+        Sat No.: 3       87    26      30      10
+SignalID 3
+--------------------------------------------------
+Msg: 2/2        sats in view: 5
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       88    54      97      24
+SignalID 3
+--------------------------------------------------
+************************************************************
+System No 6     talker is "GL" (GLONASS)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 4
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       70    23     327       0
+        Sat No.: 1       71     0       8       0
+        Sat No.: 2       77     3     104       0
+        Sat No.: 3       80     8     291       0
+SignalID 0
+--------------------------------------------------
+************************************************************
+System No 7     talker is "GA" (Galileo)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 0
+                        PRN   elev   azimuth   SNR
+SignalID 0
+--------------------------------------------------
+************************************************************
+System No 8     talker is "GB" (BeiDou)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 1
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       26    84     136      33
+SignalID 1
+--------------------------------------------------
+************************************************************
+```
+
+and finally the ```printGNSSData();``` output.
+
+```
+Time:   2024-2-2        12:3:41.000
+Position: 52.4071292600N,16.9528697817E
+Antenna altitude: 74.885 [M]
+
+Position status: A - Valid position (2D or 3D fix)
+Mode Indicator:  D - Differential
+Quality:         5 - RTK Floating, ambiguity solution
+mode 123:        3 - 3D Fix
+mode MA:         A - Automatic 2D/3D
+RMS value of the pseudorange residuals: 39.000 [m]
+Expected latitude  error / Latitude  standard deviation: 1.000 [m] / 1.000 [m]
+Expected longitude error / Longitude standard deviation: 0.600 [m] / 0.640 [m]
+Expected altitude  error / Altitude  standard deviation: 2.000 [m] / 2.000 [m]
+(PDOP): 1.920   (HDOP): 1.100   (VDOP): 1.570
+Nautical speed:      0.279 [N] [knot] ( => 0.517 [km/h])
+Speed over ground:   0.516 [K] [km/h]
+True track:          0.000 [T]
+Magnetic track:      0.000 [M]
+Magnetic variation:  0.000 [U]
+Undulation:          38.336 [M]
+Satellites in view: 12
+Satellites used in solution:
+                                (12, 11, 32,  6, 19, 24, 25,  0,  0,  0,  0,  0)        System ID = 1   GPS
+                                (78, 79, 87, 88, 69,  0,  0,  0,  0,  0,  0,  0)        System ID = 2   GLONASS
+                                (26,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0)        System ID = 4   BeiDou
+The numbers of received messages by type: 
+        GSV: 11         GSA: 4          RMC: 1          GGA: 1          VTG: 1          GLL: 1          GBS: 1          GST: 1
+```
+The receiver equipped with ZED-F9P module and connected to the base station can point precise position in RTK mode. This example shows RTK floating, due to antenna location deep inside the building, cloudy sky, so signal is weak, but it is visible that the receiver generates the messages according to the NMEA 0183 version 4.11. We have the System ID information and Signal ID. When the antenna is placed outside with excellent sky visibility and no terrain obstacles, there can be almost 30 GSV messages in that setup.
