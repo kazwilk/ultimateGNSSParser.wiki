@@ -227,69 +227,92 @@ The ```collectData(true,true);``` method output:
 
 ```
 Waiting for new sequence ...
-The NMEA msg ->    GNSS - (74): $GNRMC,120341.00,A,5224.4277556,N,01657.1721869,E,0.279,,020224,,,F,V*1A\r\n
-The NMEA msg ->    GNSS - (35): $GNVTG,,T,,M,0.279,N,0.516,K,D*36\r\n
-The NMEA msg ->    GNSS - (89): $GNGGA,120341.00,5224.4277556,N,01657.1721869,E,5,12,1.10,74.885,M,38.336,M,1.0,0067*53\r\n
-The NMEA msg ->    GNSS - (58): $GNGSA,A,3,12,11,32,06,19,24,25,,,,,,1.92,1.10,1.57,1*05\r\n
-The NMEA msg ->    GNSS - (54): $GNGSA,A,3,78,79,87,88,69,,,,,,,,1.92,1.10,1.57,2*0A\r\n
-The NMEA msg ->    GNSS - (44): $GNGSA,A,3,,,,,,,,,,,,,1.92,1.10,1.57,3*0A\r\n
-The NMEA msg ->    GNSS - (46): $GNGSA,A,3,26,,,,,,,,,,,,1.92,1.10,1.57,4*09\r\n
-The NMEA msg ->     GPS - (72): $GPGSV,2,1,07,06,31,077,12,11,25,115,16,12,87,342,33,19,21,047,26,1*67\r\n
-The NMEA msg ->     GPS - (59): $GPGSV,2,2,07,24,40,153,25,25,52,271,31,32,34,285,31,1*5C\r\n
-The NMEA msg ->     GPS - (59): $GPGSV,1,1,03,06,31,077,19,12,87,342,22,25,52,271,20,6*53\r\n
-The NMEA msg ->     GPS - (53): $GPGSV,1,1,03,03,04,004,,28,12,310,,29,12,209,,0*5D\r\n
-The NMEA msg -> GLONASS - (72): $GLGSV,2,1,06,69,24,258,20,78,58,084,30,79,59,311,27,81,25,163,17,1*7C\r\n
-The NMEA msg -> GLONASS - (46): $GLGSV,2,2,06,87,26,030,21,88,54,097,26,1*7E\r\n
-The NMEA msg -> GLONASS - (72): $GLGSV,2,1,05,69,24,258,22,78,58,084,32,79,59,311,28,87,26,030,10,3*77\r\n
-The NMEA msg -> GLONASS - (33): $GLGSV,2,2,05,88,54,097,24,3*46\r\n
-The NMEA msg -> GLONASS - (64): $GLGSV,1,1,04,70,23,327,,71,00,008,,77,03,104,,80,08,291,,0*7F\r\n
-The NMEA msg -> Galileo - (20): $GAGSV,1,1,00,0*74\r\n
-The NMEA msg ->  BeiDou - (33): $GBGSV,1,1,01,26,84,136,33,1*4B\r\n
-The NMEA msg ->    GNSS - (56): $GNGLL,5224.4277556,N,01657.1721869,E,120341.00,A,D*71\r\n
-The NMEA msg ->    GNSS - (48): $GNGST,120341.00,39,2.8,1.2,26,1.0,0.64,2.0*7A\r\n
-The NMEA msg ->    GNSS - (39): $GNGBS,120341.00,1.0,0.6,2.0,,,,,,*5F\r\n
+The NMEA msg ->    GNSS - (74): $GNRMC,141714.00,A,5224.4284143,N,01657.1694291,E,0.182,,020224,,,F,V*10\r\n
+The NMEA msg ->    GNSS - (35): $GNVTG,,T,,M,0.182,N,0.336,K,D*35\r\n
+The NMEA msg ->    GNSS - (89): $GNGGA,141714.00,5224.4284143,N,01657.1694291,E,5,12,0.85,70.169,M,38.336,M,1.0,0067*5C\r\n
+The NMEA msg ->    GNSS - (56): $GNGSA,A,3,12,11,28,29,25,31,,,,,,,1.58,0.85,1.33,1*06\r\n
+The NMEA msg ->    GNSS - (54): $GNGSA,A,3,79,81,88,82,80,,,,,,,,1.58,0.85,1.33,2*07\r\n
+The NMEA msg ->    GNSS - (50): $GNGSA,A,3,24,31,33,,,,,,,,,,1.58,0.85,1.33,3*07\r\n
+The NMEA msg ->    GNSS - (56): $GNGSA,A,3,35,24,13,26,08,25,,,,,,,1.58,0.85,1.33,4*0D\r\n
+The NMEA msg ->     GPS - (72): $GPGSV,3,1,09,06,04,030,08,11,30,050,26,12,31,110,22,20,19,079,21,1*62\r\n
+The NMEA msg ->     GPS - (72): $GPGSV,3,2,09,25,66,119,27,28,53,267,28,29,73,232,28,31,38,301,29,1*64\r\n
+The NMEA msg ->     GPS - (33): $GPGSV,3,3,09,32,00,235,07,1*5F\r\n
+The NMEA msg ->     GPS - (72): $GPGSV,2,1,06,11,30,050,25,12,31,110,18,25,66,119,21,28,53,267,23,6*6C\r\n
+The NMEA msg ->     GPS - (46): $GPGSV,2,2,06,29,73,232,13,31,38,301,24,6*66\r\n
+The NMEA msg ->     GPS - (64): $GPGSV,1,1,04,04,06,344,,05,06,114,,18,11,188,,26,14,294,,0*61\r\n
+The NMEA msg -> GLONASS - (72): $GLGSV,2,1,06,73,16,315,18,79,48,135,26,80,73,316,31,81,64,052,31,1*75\r\n
+The NMEA msg -> GLONASS - (46): $GLGSV,2,2,06,82,58,193,21,88,11,035,21,1*74\r\n
+The NMEA msg -> GLONASS - (72): $GLGSV,2,1,05,79,48,135,18,80,73,316,29,81,64,052,24,82,58,193,20,3*77\r\n
+The NMEA msg -> GLONASS - (33): $GLGSV,2,2,05,88,11,035,15,3*4D\r\n
+The NMEA msg -> GLONASS - (64): $GLGSV,1,1,04,65,00,046,,71,10,311,,72,13,357,,83,15,204,,0*77\r\n
+The NMEA msg -> Galileo - (59): $GAGSV,1,1,03,24,77,290,32,31,48,113,23,33,48,069,27,2*43\r\n
+The NMEA msg -> Galileo - (72): $GAGSV,1,1,04,12,44,158,19,24,77,290,21,31,48,113,14,33,48,069,25,7*72\r\n
+The NMEA msg -> Galileo - (64): $GAGSV,2,1,07,03,16,303,,05,10,254,,08,05,350,,10,26,178,,0*73\r\n
+The NMEA msg -> Galileo - (53): $GAGSV,2,2,07,10,26,178,,11,03,192,,25,23,292,,0*4E\r\n
+The NMEA msg ->  BeiDou - (72): $GBGSV,2,1,06,08,33,077,20,13,31,095,22,24,71,200,21,25,38,302,31,1*7B\r\n
+The NMEA msg ->  BeiDou - (46): $GBGSV,2,2,06,26,27,149,17,35,46,062,21,1*78\r\n
+The NMEA msg ->  BeiDou - (72): $GBGSV,2,1,05,08,33,077,28,10,08,084,18,13,31,095,25,25,38,302,06,3*7C\r\n
+The NMEA msg ->  BeiDou - (33): $GBGSV,2,2,05,26,27,149,15,3*48\r\n
+The NMEA msg ->  BeiDou - (53): $GBGSV,1,1,03,02,05,109,,05,18,132,,20,04,029,,0*4A\r\n
+The NMEA msg ->    GNSS - (56): $GNGLL,5224.4284143,N,01657.1694291,E,141714.00,A,D*7C\r\n
+The NMEA msg ->    GNSS - (51): $GNGST,141714.00,43,1.5,0.63,22,0.56,0.33,0.79*44\r\n
+The NMEA msg ->    GNSS - (39): $GNGBS,141714.00,0.6,0.3,0.8,,,,,,*54\r\n
 ```
 
 The ```printGSVData();``` output:
 
 ```
-The GSV data: GNSS Satellites in View - the number of GNSS systems is 8
+The GSV data: GNSS Satellites in View - the number of GNSS systems is 12
 ************************************************************
-System No 1     talker is "GP" (GPS)   received messages: 2
+System No 1     talker is "GP" (GPS)   received messages: 3
 --------------------------------------------------
-Msg: 1/2        sats in view: 7
+Msg: 1/3        sats in view: 9
                         PRN   elev   azimuth   SNR
-        Sat No.: 0        6    31      77      12
-        Sat No.: 1       11    25     115      16
-        Sat No.: 2       12    87     342      33
-        Sat No.: 3       19    21      47      26
+        Sat No.: 0        6     4      30       8
+        Sat No.: 1       11    30      50      26
+        Sat No.: 2       12    31     110      22
+        Sat No.: 3       20    19      79      21
 SignalID 1
 --------------------------------------------------
-Msg: 2/2        sats in view: 7
+Msg: 2/3        sats in view: 9
                         PRN   elev   azimuth   SNR
-        Sat No.: 0       24    40     153      25
-        Sat No.: 1       25    52     271      31
-        Sat No.: 2       32    34     285      31
+        Sat No.: 0       25    66     119      27
+        Sat No.: 1       28    53     267      28
+        Sat No.: 2       29    73     232      28
+        Sat No.: 3       31    38     301      29
+SignalID 1
+--------------------------------------------------
+Msg: 3/3        sats in view: 9
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       32     0     235       7
 SignalID 1
 --------------------------------------------------
 ************************************************************
-System No 2     talker is "GP" (GPS)   received messages: 1
+System No 2     talker is "GP" (GPS)   received messages: 2
 --------------------------------------------------
-Msg: 1/1        sats in view: 3
+Msg: 1/2        sats in view: 6
                         PRN   elev   azimuth   SNR
-        Sat No.: 0        6    31      77      19
-        Sat No.: 1       12    87     342      22
-        Sat No.: 2       25    52     271      20
+        Sat No.: 0       11    30      50      25
+        Sat No.: 1       12    31     110      18
+        Sat No.: 2       25    66     119      21
+        Sat No.: 3       28    53     267      23
+SignalID 6
+--------------------------------------------------
+Msg: 2/2        sats in view: 6
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       29    73     232      13
+        Sat No.: 1       31    38     301      24
 SignalID 6
 --------------------------------------------------
 ************************************************************
 System No 3     talker is "GP" (GPS)   received messages: 1
 --------------------------------------------------
-Msg: 1/1        sats in view: 3
+Msg: 1/1        sats in view: 4
                         PRN   elev   azimuth   SNR
-        Sat No.: 0        3     4       4       0
-        Sat No.: 1       28    12     310       0
-        Sat No.: 2       29    12     209       0
+        Sat No.: 0        4     6     344       0
+        Sat No.: 1        5     6     114       0
+        Sat No.: 2       18    11     188       0
+        Sat No.: 3       26    14     294       0
 SignalID 0
 --------------------------------------------------
 ************************************************************
@@ -297,16 +320,16 @@ System No 4     talker is "GL" (GLONASS)   received messages: 2
 --------------------------------------------------
 Msg: 1/2        sats in view: 6
                         PRN   elev   azimuth   SNR
-        Sat No.: 0       69    24     258      20
-        Sat No.: 1       78    58      84      30
-        Sat No.: 2       79    59     311      27
-        Sat No.: 3       81    25     163      17
+        Sat No.: 0       73    16     315      18
+        Sat No.: 1       79    48     135      26
+        Sat No.: 2       80    73     316      31
+        Sat No.: 3       81    64      52      31
 SignalID 1
 --------------------------------------------------
 Msg: 2/2        sats in view: 6
                         PRN   elev   azimuth   SNR
-        Sat No.: 0       87    26      30      21
-        Sat No.: 1       88    54      97      26
+        Sat No.: 0       82    58     193      21
+        Sat No.: 1       88    11      35      21
 SignalID 1
 --------------------------------------------------
 ************************************************************
@@ -314,15 +337,15 @@ System No 5     talker is "GL" (GLONASS)   received messages: 2
 --------------------------------------------------
 Msg: 1/2        sats in view: 5
                         PRN   elev   azimuth   SNR
-        Sat No.: 0       69    24     258      22
-        Sat No.: 1       78    58      84      32
-        Sat No.: 2       79    59     311      28
-        Sat No.: 3       87    26      30      10
+        Sat No.: 0       79    48     135      18
+        Sat No.: 1       80    73     316      29
+        Sat No.: 2       81    64      52      24
+        Sat No.: 3       82    58     193      20
 SignalID 3
 --------------------------------------------------
 Msg: 2/2        sats in view: 5
                         PRN   elev   azimuth   SNR
-        Sat No.: 0       88    54      97      24
+        Sat No.: 0       88    11      35      15
 SignalID 3
 --------------------------------------------------
 ************************************************************
@@ -330,26 +353,93 @@ System No 6     talker is "GL" (GLONASS)   received messages: 1
 --------------------------------------------------
 Msg: 1/1        sats in view: 4
                         PRN   elev   azimuth   SNR
-        Sat No.: 0       70    23     327       0
-        Sat No.: 1       71     0       8       0
-        Sat No.: 2       77     3     104       0
-        Sat No.: 3       80     8     291       0
+        Sat No.: 0       65     0      46       0
+        Sat No.: 1       71    10     311       0
+        Sat No.: 2       72    13     357       0
+        Sat No.: 3       83    15     204       0
 SignalID 0
 --------------------------------------------------
 ************************************************************
 System No 7     talker is "GA" (Galileo)   received messages: 1
 --------------------------------------------------
-Msg: 1/1        sats in view: 0
+Msg: 1/1        sats in view: 3
                         PRN   elev   azimuth   SNR
+        Sat No.: 0       24    77     290      32
+        Sat No.: 1       31    48     113      23
+        Sat No.: 2       33    48      69      27
+SignalID 2
+--------------------------------------------------
+************************************************************
+System No 8     talker is "GA" (Galileo)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 4
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       12    44     158      19
+        Sat No.: 1       24    77     290      21
+        Sat No.: 2       31    48     113      14
+        Sat No.: 3       33    48      69      25
+SignalID 7
+--------------------------------------------------
+************************************************************
+System No 9     talker is "GA" (Galileo)   received messages: 2
+--------------------------------------------------
+Msg: 1/2        sats in view: 7
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0        3    16     303       0
+        Sat No.: 1        5    10     254       0
+        Sat No.: 2        8     5     350       0
+        Sat No.: 3       10    26     178       0
+SignalID 0
+--------------------------------------------------
+Msg: 2/2        sats in view: 7
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       10    26     178       0
+        Sat No.: 1       11     3     192       0
+        Sat No.: 2       25    23     292       0
 SignalID 0
 --------------------------------------------------
 ************************************************************
-System No 8     talker is "GB" (BeiDou)   received messages: 1
+System No 10    talker is "GB" (BeiDou)   received messages: 2
 --------------------------------------------------
-Msg: 1/1        sats in view: 1
+Msg: 1/2        sats in view: 6
                         PRN   elev   azimuth   SNR
-        Sat No.: 0       26    84     136      33
+        Sat No.: 0        8    33      77      20
+        Sat No.: 1       13    31      95      22
+        Sat No.: 2       24    71     200      21
+        Sat No.: 3       25    38     302      31
 SignalID 1
+--------------------------------------------------
+Msg: 2/2        sats in view: 6
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       26    27     149      17
+        Sat No.: 1       35    46      62      21
+SignalID 1
+--------------------------------------------------
+************************************************************
+System No 11    talker is "GB" (BeiDou)   received messages: 2
+--------------------------------------------------
+Msg: 1/2        sats in view: 5
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0        8    33      77      28
+        Sat No.: 1       10     8      84      18
+        Sat No.: 2       13    31      95      25
+        Sat No.: 3       25    38     302       6
+SignalID 3
+--------------------------------------------------
+Msg: 2/2        sats in view: 5
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0       26    27     149      15
+SignalID 3
+--------------------------------------------------
+************************************************************
+System No 12    talker is "GB" (BeiDou)   received messages: 1
+--------------------------------------------------
+Msg: 1/1        sats in view: 3
+                        PRN   elev   azimuth   SNR
+        Sat No.: 0        2     5     109       0
+        Sat No.: 1        5    18     132       0
+        Sat No.: 2       20     4      29       0
+SignalID 0
 --------------------------------------------------
 ************************************************************
 ```
@@ -357,32 +447,33 @@ SignalID 1
 and finally the ```printGNSSData();``` output.
 
 ```
-Time:   2024-2-2        12:3:41.000
-Position: 52.4071292600N,16.9528697817E
-Antenna altitude: 74.885 [M]
+Time:   2024-2-2        14:17:14.000
+Position: 52.4071402383N,16.9528238183E
+Antenna altitude: 70.169 [M]
 
 Position status: A - Valid position (2D or 3D fix)
 Mode Indicator:  D - Differential
 Quality:         5 - RTK Floating, ambiguity solution
 mode 123:        3 - 3D Fix
 mode MA:         A - Automatic 2D/3D
-RMS value of the pseudorange residuals: 39.000 [m]
-Expected latitude  error / Latitude  standard deviation: 1.000 [m] / 1.000 [m]
-Expected longitude error / Longitude standard deviation: 0.600 [m] / 0.640 [m]
-Expected altitude  error / Altitude  standard deviation: 2.000 [m] / 2.000 [m]
-(PDOP): 1.920   (HDOP): 1.100   (VDOP): 1.570
-Nautical speed:      0.279 [N] [knot] ( => 0.517 [km/h])
-Speed over ground:   0.516 [K] [km/h]
+RMS value of the pseudorange residuals: 43.000 [m]
+Expected latitude  error / Latitude  standard deviation: 0.600 [m] / 0.560 [m]
+Expected longitude error / Longitude standard deviation: 0.300 [m] / 0.330 [m]
+Expected altitude  error / Altitude  standard deviation: 0.800 [m] / 0.790 [m]
+(PDOP): 1.580   (HDOP): 0.850   (VDOP): 1.330
+Nautical speed:      0.182 [N] [knot] ( => 0.337 [km/h])
+Speed over ground:   0.336 [K] [km/h]
 True track:          0.000 [T]
 Magnetic track:      0.000 [M]
 Magnetic variation:  0.000 [U]
 Undulation:          38.336 [M]
 Satellites in view: 12
 Satellites used in solution:
-                                (12, 11, 32,  6, 19, 24, 25,  0,  0,  0,  0,  0)        System ID = 1   GPS
-                                (78, 79, 87, 88, 69,  0,  0,  0,  0,  0,  0,  0)        System ID = 2   GLONASS
-                                (26,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0)        System ID = 4   BeiDou
+                                (12, 11, 28, 29, 25, 31,  0,  0,  0,  0,  0,  0)        System ID = 1   GPS
+                                (79, 81, 88, 82, 80,  0,  0,  0,  0,  0,  0,  0)        System ID = 2   GLONASS
+                                (24, 31, 33,  0,  0,  0,  0,  0,  0,  0,  0,  0)        System ID = 3   Galileo
+                                (35, 24, 13, 26,  8, 25,  0,  0,  0,  0,  0,  0)        System ID = 4   BeiDou
 The numbers of received messages by type: 
-        GSV: 11         GSA: 4          RMC: 1          GGA: 1          VTG: 1          GLL: 1          GBS: 1          GST: 1
+        GSV: 20         GSA: 4          RMC: 1          GGA: 1          VTG: 1          GLL: 1          GBS: 1          GST: 1
 ```
 The receiver equipped with ZED-F9P module and connected to the base station can point precise position in RTK mode. This example shows RTK floating, due to antenna location deep inside the building, cloudy sky, so signal is weak, but it is visible that the receiver generates the messages according to the NMEA 0183 version 4.11. We have the System ID information and Signal ID. When the antenna is placed outside with excellent sky visibility and no terrain obstacles, there can be almost 30 GSV messages in that setup.
