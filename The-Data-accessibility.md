@@ -24,49 +24,48 @@ The condition ```if ('A' == all_GNSS_data->pos_status)``` is always safe, becaus
 
 | The field occurrence by message type| RMC | GGA | GSA | VTG | GLL | GBS | GST
 | :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| example | ss   | sfa   | | | | | |
-| uint8_t   UTC_H; |     $xxRMC | $xxGGA | | |       $xxGLL |      $xxGBS | |
-| uint8_t   UTC_M; |     $xxRMC | $xxGGA | | |       $xxGLL |      $xxGBS | |
-| uint8_t   UTC_S; |     $xxRMC | $xxGGA | | |       $xxGLL |      $xxGBS | |
-| uint16_t  UTC_fract|   $xxRMC | $xxGGA | | |       $xxGLL |      $xxGBS | |
-| char    pos_status;|   $xxRMC | | | | | | |
-| double  lat;       |   $xxRMC | $xxGGA |  ||                       $xxGLL |||
-| char    lat_dir;   |   $xxRMC | $xxGGA |  ||                       $xxGLL |||
-| double  lon;       |   $xxRMC | $xxGGA |  ||                       $xxGLL |||
-| char    lon_dir;   |   $xxRMC | $xxGGA |  ||                       $xxGLL |||
-|  uint16_t year;    | $xxRMC | | | | | | |
-|  uint8_t  month;   | $xxRMC | | | | | | |
-|  uint8_t  day;     | $xxRMC | | | | | | |
-|  double   mag_var; | $xxRMC | | | | | | |
-|  char     var_dir; | $xxRMC | | | | | | |
-|  char quality;     | | $xxGGA | | | | | |
-|  uint8_t sats;      | | $xxGGA | | | | | |
-|  double alt;        | | $xxGGA | | | | | |
-|  char   a_units;    | | $xxGGA | | | | | |
-|  double undulation; | | $xxGGA | | | | | |
-|  char   u_units;    | | $xxGGA | | | | | |
-|  char modeMA;       | | | $xxGSA | | | | |
-|  char mode123;      | | | $xxGSA | | | | |
-|  struct PRN_sats prn_sats[PRN_SATS_MAX]; | | | $xxGSA | | | | |
-|  double pdop;       | | | $xxGSA | | | | |
-|  double hdop;       | | $xxGGA | $xxGSA | | | | |
-|  double vdop;       | | | $xxGSA | | | | |
-|  double speed;      | | | | $xxVTG | | | |
-|  char   speed_ind;         | | | | $xxVTG | | | |
-|  double nautical_speed;    |  $xxRMC | | | $xxVTG | | | |
-|  char   nautical_speed_ind;| | | | $xxVTG | | | |
-|  double true_track;        |  $xxRMC | | | $xxVTG | | | |
-|  char   true_track_ind;    | | | | $xxVTG | | | |
-|  double magnetic_track;    | | | | $xxVTG | | | |
-|  char   magnetic_track_ind;| | | | $xxVTG | | | |
-|  char   mode_ind;          |  $xxRMC | | | $xxVTG | $xxGLL | | |
-|  double lat_err;           |  | | | | | $xxGBS | |
-|  double lon_err;           |  | | | | | $xxGBS | |
-|  double alt_err;           |  | | | | | $xxGBS | |
-|  double RMS;               |  | | | | | | $xxGST |
-|  double lat_std_dev;       |  | | | | | | $xxGST |
-|  double lon_std_dev;       |  | | | | | | $xxGST |
-|  double alt_std_dev;       |  | | | | | | $xxGST |
+| uint8_t   UTC_H;                         | $xxRMC | $xxGGA |        |        | $xxGLL | $xxGBS |        |
+| uint8_t   UTC_M;                         | $xxRMC | $xxGGA |        |        | $xxGLL | $xxGBS |        |
+| uint8_t   UTC_S;                         | $xxRMC | $xxGGA |        |        | $xxGLL | $xxGBS |        |
+| uint16_t  UTC_fract;                     | $xxRMC | $xxGGA |        |        | $xxGLL | $xxGBS |        |
+| char    pos_status;                      | $xxRMC |        |        |        |        |        |        |
+| double  lat;                             | $xxRMC | $xxGGA |        |        | $xxGLL |        |        |
+| char    lat_dir;                         | $xxRMC | $xxGGA |        |        | $xxGLL |        |        |
+| double  lon;                             | $xxRMC | $xxGGA |        |        | $xxGLL |        |        |
+| char    lon_dir;                         | $xxRMC | $xxGGA |        |        | $xxGLL |        |        |
+|  uint16_t year;                          | $xxRMC |        |        |        |        |        |        |
+|  uint8_t  month;                         | $xxRMC |        |        |        |        |        |        |
+|  uint8_t  day;                           | $xxRMC |        |        |        |        |        |        |
+|  double   mag_var;                       | $xxRMC |        |        |        |        |        |        |
+|  char     var_dir;                       | $xxRMC |        |        |        |        |        |        |
+|  char quality;                           |        | $xxGGA |        |        |        |        |        |
+|  uint8_t sats;                           |        | $xxGGA |        |        |        |        |        |
+|  double alt;                             |        | $xxGGA |        |        |        |        |        |
+|  char   a_units;                         |        | $xxGGA |        |        |        |        |        |
+|  double undulation;                      |        | $xxGGA |        |        |        |        |        |
+|  char   u_units;                         |        | $xxGGA |        |        |        |        |        |
+|  char modeMA;                            |        |        | $xxGSA |        |        |        |        |
+|  char mode123;                           |        |        | $xxGSA |        |        |        |        |
+|  struct PRN_sats prn_sats[PRN_SATS_MAX]; |        |        | $xxGSA |        |        |        |        |
+|  double pdop;                            |        |        | $xxGSA |        |        |        |        |
+|  double hdop;                            |        | $xxGGA | $xxGSA |        |        |        |        |
+|  double vdop;                            |        |        | $xxGSA |        |        |        |        |
+|  double speed;                           |        |        |        | $xxVTG |        |        |        |
+|  char   speed_ind;                       |        |        |        | $xxVTG |        |        |        |
+|  double nautical_speed;                  | $xxRMC |        |        | $xxVTG |        |        |        |
+|  char   nautical_speed_ind;              |        |        |        | $xxVTG |        |        |        |
+|  double true_track;                      | $xxRMC |        |        | $xxVTG |        |        |        |
+|  char   true_track_ind;                  |        |        |        | $xxVTG |        |        |        |
+|  double magnetic_track;                  |        |        |        | $xxVTG |        |        |        |
+|  char   magnetic_track_ind;              |        |        |        | $xxVTG |        |        |        |
+|  char   mode_ind;                        | $xxRMC |        |        | $xxVTG | $xxGLL |        |        |
+|  double lat_err;                         |        |        |        |        |        | $xxGBS |        |
+|  double lon_err;                         |        |        |        |        |        | $xxGBS |        |
+|  double alt_err;                         |        |        |        |        |        | $xxGBS |        |
+|  double RMS;                             |        |        |        |        |        |        | $xxGST |
+|  double lat_std_dev;                     |        |        |        |        |        |        | $xxGST |
+|  double lon_std_dev;                     |        |        |        |        |        |        | $xxGST |
+|  double alt_std_dev;                     |        |        |        |        |        |        | $xxGST |
 
 The last field
 
