@@ -10,7 +10,7 @@ The ultimateGNSSParser library receives byte by byte from the GNSS module and gr
 
 The [linux example](https://github.com/kazwilk/ultimateGNSSParser/tree/main/examples/linux_GNSS) from this library consists some tool for measuring the time between adjacent bytes received from the serial port.
 
-Go to the location of linux example in your shell, type make, press Enter and then you can use the program ready to use.
+Go to the location of linux example in your shell, type make, press Enter and then the program is ready to use after its build process.
 
 The tool we are talking about is available in that way:
 
@@ -25,7 +25,7 @@ You can find the device you are looking for with the help of a command:
 ```
 ls -la /dev/serial/by-id/
 ```
-In my case where the GNSS module is Quectel L86 with it's UART to USB converter, the output is like that:
+In my case where the GNSS module is Quectel L86 with it's UART to USB converter, this is the output:
 
 ```
 usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> ../../ttyUSB0
@@ -410,11 +410,11 @@ void GNSSCollector::setBreakTime(uint8_t paNewTime);
 ```
 ___paNewTime___ is the new period given in milliseconds.
 
-Next the library checks again with the same callback function if there is available the next byte to be read. If isn't, it is the sign that the messages from the same timestamp are completely received and library exit from the method ___collectData___.
+Next the library checks again with the same callback function if there is an available byte to be read. If it isn't, that's the sign that the messages from the same timestamp are completely received and library exits from the method ___collectData___.
 In the frame of program output data you can observe one huge gap between the 12th and 13th byte. This period is as long as 909.670 milliseconds. It is the break between the packs of messages from adjacent timestamps.
 
 ### Conclusion
 
-The time you can give to the function ```void GNSSCollector::setBreakTime(uint8_t paNewTime); ``` has to be just a bit bigger from the biggest gap shown in the example (20-25 milliseconds). __In this example__, 30-35 milliseconds would be appropriate.
+The time you can give to the function ```void GNSSCollector::setBreakTime(uint8_t paNewTime); ``` has to be just a bit longer from the biggest gap shown in the example (20-25 milliseconds). __In this example__, 30-35 milliseconds would be appropriate.
 
 The method ```setBreakTime``` is not necessary to be used. The library sets the default BreakTime which is appropriate in most cases, but you could set other BreakTime period if you observe some problems when collecting data by the ```collectData``` method.
