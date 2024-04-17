@@ -186,21 +186,21 @@ System No 1     talker is "GP" (GPS)   received messages: 1
 --------------------------------------------------
 Msg: 1/1        sats in view: 0
                         PRN   elev   azimuth   SNR
-SignalID 0
+SignalID 0      All signals
 --------------------------------------------------
 ************************************************************
 System No 2     talker is "GL" (GLONASS)   received messages: 1
 --------------------------------------------------
 Msg: 1/1        sats in view: 0
                         PRN   elev   azimuth   SNR
-SignalID 0
+SignalID 0      All signals
 --------------------------------------------------
 ************************************************************
 System No 3     talker is "GA" (Galileo)   received messages: 1
 --------------------------------------------------
 Msg: 1/1        sats in view: 0
                         PRN   elev   azimuth   SNR
-SignalID 0
+SignalID 0      All signals
 --------------------------------------------------
 ************************************************************
 System No 4     talker is "GB" (BeiDou)   received messages: 2
@@ -211,12 +211,12 @@ Msg: 1/2        sats in view: 5
         Sat No.: 1       27     0       0      30
         Sat No.: 2       28     0       0      29
         Sat No.: 3       29     0       0      30
-SignalID 3
+SignalID 3      B1C
 --------------------------------------------------
 Msg: 2/2        sats in view: 5
                         PRN   elev   azimuth   SNR
         Sat No.: 0       30     0       0      30
-SignalID 3
+SignalID 3      B1C
 --------------------------------------------------
 ************************************************************
 ```
@@ -272,7 +272,7 @@ Msg: 1/3        sats in view: 9
         Sat No.: 1       11    30      50      26
         Sat No.: 2       12    31     110      22
         Sat No.: 3       20    19      79      21
-SignalID 1
+SignalID 1      L1 C/A
 --------------------------------------------------
 Msg: 2/3        sats in view: 9
                         PRN   elev   azimuth   SNR
@@ -280,12 +280,12 @@ Msg: 2/3        sats in view: 9
         Sat No.: 1       28    53     267      28
         Sat No.: 2       29    73     232      28
         Sat No.: 3       31    38     301      29
-SignalID 1
+SignalID 1      L1 C/A
 --------------------------------------------------
 Msg: 3/3        sats in view: 9
                         PRN   elev   azimuth   SNR
         Sat No.: 0       32     0     235       7
-SignalID 1
+SignalID 1      L1 C/A
 --------------------------------------------------
 ************************************************************
 System No 2     talker is "GP" (GPS)   received messages: 2
@@ -296,13 +296,13 @@ Msg: 1/2        sats in view: 6
         Sat No.: 1       12    31     110      18
         Sat No.: 2       25    66     119      21
         Sat No.: 3       28    53     267      23
-SignalID 6
+SignalID 6      L2C-L
 --------------------------------------------------
 Msg: 2/2        sats in view: 6
                         PRN   elev   azimuth   SNR
         Sat No.: 0       29    73     232      13
         Sat No.: 1       31    38     301      24
-SignalID 6
+SignalID 6      L2C-L
 --------------------------------------------------
 ************************************************************
 System No 3     talker is "GP" (GPS)   received messages: 1
@@ -313,7 +313,7 @@ Msg: 1/1        sats in view: 4
         Sat No.: 1        5     6     114       0
         Sat No.: 2       18    11     188       0
         Sat No.: 3       26    14     294       0
-SignalID 0
+SignalID 0      All signals
 --------------------------------------------------
 ************************************************************
 System No 4     talker is "GL" (GLONASS)   received messages: 2
@@ -324,13 +324,13 @@ Msg: 1/2        sats in view: 6
         Sat No.: 1       79    48     135      26
         Sat No.: 2       80    73     316      31
         Sat No.: 3       81    64      52      31
-SignalID 1
+SignalID 1      L1 C/A
 --------------------------------------------------
 Msg: 2/2        sats in view: 6
                         PRN   elev   azimuth   SNR
         Sat No.: 0       82    58     193      21
         Sat No.: 1       88    11      35      21
-SignalID 1
+SignalID 1      L1 C/A
 --------------------------------------------------
 ************************************************************
 System No 5     talker is "GL" (GLONASS)   received messages: 2
@@ -341,12 +341,12 @@ Msg: 1/2        sats in view: 5
         Sat No.: 1       80    73     316      29
         Sat No.: 2       81    64      52      24
         Sat No.: 3       82    58     193      20
-SignalID 3
+SignalID 3      L2 C/A
 --------------------------------------------------
 Msg: 2/2        sats in view: 5
                         PRN   elev   azimuth   SNR
         Sat No.: 0       88    11      35      15
-SignalID 3
+SignalID 3      L2 C/A
 --------------------------------------------------
 ************************************************************
 System No 6     talker is "GL" (GLONASS)   received messages: 1
@@ -357,7 +357,7 @@ Msg: 1/1        sats in view: 4
         Sat No.: 1       71    10     311       0
         Sat No.: 2       72    13     357       0
         Sat No.: 3       83    15     204       0
-SignalID 0
+SignalID 0      All signals
 --------------------------------------------------
 ************************************************************
 System No 7     talker is "GA" (Galileo)   received messages: 1
@@ -367,7 +367,7 @@ Msg: 1/1        sats in view: 3
         Sat No.: 0       24    77     290      32
         Sat No.: 1       31    48     113      23
         Sat No.: 2       33    48      69      27
-SignalID 2
+SignalID 2      E5b
 --------------------------------------------------
 ************************************************************
 System No 8     talker is "GA" (Galileo)   received messages: 1
@@ -378,7 +378,7 @@ Msg: 1/1        sats in view: 4
         Sat No.: 1       24    77     290      21
         Sat No.: 2       31    48     113      14
         Sat No.: 3       33    48      69      25
-SignalID 7
+SignalID 7      L1-BC
 --------------------------------------------------
 ************************************************************
 System No 9     talker is "GA" (Galileo)   received messages: 2
@@ -389,14 +389,14 @@ Msg: 1/2        sats in view: 7
         Sat No.: 1        5    10     254       0
         Sat No.: 2        8     5     350       0
         Sat No.: 3       10    26     178       0
-SignalID 0
+SignalID 0      All signals
 --------------------------------------------------
 Msg: 2/2        sats in view: 7
                         PRN   elev   azimuth   SNR
         Sat No.: 0       10    26     178       0
         Sat No.: 1       11     3     192       0
         Sat No.: 2       25    23     292       0
-SignalID 0
+SignalID 0      All signals
 --------------------------------------------------
 ************************************************************
 System No 10    talker is "GB" (BeiDou)   received messages: 2
@@ -407,13 +407,13 @@ Msg: 1/2        sats in view: 6
         Sat No.: 1       13    31      95      22
         Sat No.: 2       24    71     200      21
         Sat No.: 3       25    38     302      31
-SignalID 1
+SignalID 1      B1I
 --------------------------------------------------
 Msg: 2/2        sats in view: 6
                         PRN   elev   azimuth   SNR
         Sat No.: 0       26    27     149      17
         Sat No.: 1       35    46      62      21
-SignalID 1
+SignalID 1      B1I
 --------------------------------------------------
 ************************************************************
 System No 11    talker is "GB" (BeiDou)   received messages: 2
@@ -424,12 +424,12 @@ Msg: 1/2        sats in view: 5
         Sat No.: 1       10     8      84      18
         Sat No.: 2       13    31      95      25
         Sat No.: 3       25    38     302       6
-SignalID 3
+SignalID 3      B1C
 --------------------------------------------------
 Msg: 2/2        sats in view: 5
                         PRN   elev   azimuth   SNR
         Sat No.: 0       26    27     149      15
-SignalID 3
+SignalID 3      B1C
 --------------------------------------------------
 ************************************************************
 System No 12    talker is "GB" (BeiDou)   received messages: 1
@@ -439,7 +439,7 @@ Msg: 1/1        sats in view: 3
         Sat No.: 0        2     5     109       0
         Sat No.: 1        5    18     132       0
         Sat No.: 2       20     4      29       0
-SignalID 0
+SignalID 0      All signals
 --------------------------------------------------
 ************************************************************
 ```
